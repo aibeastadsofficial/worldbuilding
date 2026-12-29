@@ -20,16 +20,19 @@ function stripCrossDriveDotSlash(val: unknown): unknown {
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  outputFileTracingRoot: process.cwd(),
   images: {
     unoptimized: true,
   },
   webpack: (config) => {
-    config.resolve.symlinks = false;
-    const origEntry = config.entry;
-    if (typeof origEntry === "function") {
-      config.entry = async () => stripCrossDriveDotSlash(await origEntry());
-    } else if (origEntry) {
-      config.entry = stripCrossDriveDotSlash(origEntry);
+    if (process.platform === "win32") {
+      config.resolve.symlinks = false;
+      const origEntry = config.entry;
+      if (typeof origEntry === "function") {
+        config.entry = async () => stripCrossDriveDotSlash(await origEntry());
+      } else if (origEntry) {
+        config.entry = stripCrossDriveDotSlash(origEntry);
+      }
     }
     return config;
   },
