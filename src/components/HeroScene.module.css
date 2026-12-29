@@ -1,0 +1,598 @@
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  outline: none;
+  touch-action: pan-y;
+}
+
+.scenePanels header {
+  background: linear-gradient(180deg, rgba(8, 25, 67, 0.72) 0%, rgba(8, 25, 67, 0) 100%);
+}
+
+.surfaceSky {
+  background: #123fff;
+  color: var(--wb-white);
+}
+
+.surfaceLight {
+  background: #f4f8ff;
+  color: var(--wb-ink);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.skyBackdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #0e3dff 0%,
+    #2562ff 46%,
+    #68a1ff 82%,
+    #cae2ff 100%
+  );
+}
+
+.skySunGlow {
+  position: absolute;
+  top: -12%;
+  right: -14%;
+  width: 72vw;
+  height: 72vw;
+  max-width: 680px;
+  max-height: 680px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 252, 232, 0.56) 0%,
+    rgba(191, 222, 255, 0.18) 46%,
+    rgba(18, 63, 255, 0) 74%
+  );
+}
+
+.skyCloudBand {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 36%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(233, 243, 255, 0.42) 100%);
+}
+
+.sceneLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.liveWordWrap,
+.centerWordWrap {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: calc(100% - 28px);
+  max-width: 540px;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+}
+
+@media (min-width: 768px) {
+  .liveWordWrap,
+  .centerWordWrap {
+    width: min(82vw, 760px);
+    max-width: 760px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .liveWordWrap,
+  .centerWordWrap {
+    width: min(74vw, 940px);
+    max-width: 940px;
+  }
+}
+
+.diagonalLimeStripe {
+  position: absolute;
+  left: -30%;
+  top: 12%;
+  width: 170%;
+  height: 34%;
+  background: var(--wb-lime);
+  transform-origin: center;
+  z-index: 2;
+}
+
+.flowRingsWrap {
+  position: absolute;
+  left: 59%;
+  top: 42%;
+  width: 180px;
+  height: 180px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.flowRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(8, 25, 67, 0.35);
+}
+
+.panelsGrid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  z-index: 6;
+}
+
+.panelCol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  text-decoration: none;
+  overflow: hidden;
+  border-right: 1px solid rgba(8, 25, 67, 0.08);
+}
+
+.panelIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panelLabelWrap {
+  width: 118px;
+  transform: rotate(-90deg);
+}
+
+@media (min-width: 1024px) {
+  .panelLabelWrap {
+    width: min(14vw, 176px);
+    transform: none;
+  }
+}
+
+.panelTouchOverlay {
+  position: absolute;
+  inset: 72px 0 180px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  z-index: 25;
+}
+
+.panelTouchOverlay a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.spotIceSquare {
+  position: absolute;
+  inset: -12%;
+  background: var(--wb-ice);
+  transform-origin: center;
+}
+
+.spotCircularRings {
+  position: absolute;
+  left: 62%;
+  top: 50%;
+  width: 220px;
+  height: 220px;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+
+.spotRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(18, 63, 255, 0.3);
+}
+
+.rippleFloor {
+  position: relative;
+  width: 100%;
+  height: 86px;
+  margin-top: 10px;
+}
+
+.rippleEllipse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 120px;
+  margin-left: -120px;
+  margin-top: -60px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(8, 25, 67, 0.25);
+}
+
+.bookButterWipe {
+  position: absolute;
+  inset: 0;
+  background: var(--wb-butter);
+}
+
+.bookDiagonalLine {
+  position: absolute;
+  left: -20%;
+  top: 52%;
+  width: 140%;
+  height: 2.5px;
+  background: var(--wb-ink);
+  transform: rotate(-14deg);
+}
+
+.skyIris {
+  position: absolute;
+  left: 61%;
+  top: 42%;
+  width: 100vmax;
+  height: 100vmax;
+  margin-left: -50vmax;
+  margin-top: -50vmax;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #0e3dff 0%, #3d75ff 55%, #b4d5ff 100%);
+  z-index: 15;
+}
+
+/* Foreground HUD */
+.hud {
+  position: relative;
+  z-index: 30;
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: max(76px, calc(env(safe-area-inset-top) + 64px)) max(18px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .hud {
+    padding-inline: var(--wb-gutter);
+    padding-top: 96px;
+  }
+}
+
+.topHudRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 2vh;
+}
+
+.serviceLabel {
+  margin: 0;
+  font-family: var(--wb-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 96px);
+}
+
+.surfaceLight .serviceLabel {
+  background: rgba(8, 25, 67, 0.08);
+}
+
+.scenePanels .serviceLabel,
+.scenePanels .skipBtn {
+  background: rgba(8, 25, 67, 0.78);
+  color: var(--wb-white);
+}
+
+.skipBtn {
+  pointer-events: auto;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: rgba(8, 25, 67, 0.18);
+  font-family: var(--wb-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.surfaceLight .skipBtn {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.middleHud {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 12px;
+}
+
+.frontHoldTop {
+  text-align: center;
+}
+
+.holdOver,
+.holdUnder {
+  margin: 0;
+  font-family: var(--wb-font-display);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  font-size: clamp(1.35rem, 4.4vw, 2.2rem);
+  line-height: 1;
+}
+
+.holdUnder {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.bottomHud {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.captionBlock {
+  max-width: 520px;
+}
+
+.captionAlignLeft {
+  align-self: flex-start;
+  text-align: left;
+}
+
+.captionAlignRight {
+  align-self: flex-end;
+  text-align: right;
+}
+
+.captionAlignCenter {
+  align-self: center;
+  text-align: center;
+}
+
+@media (max-height: 620px) {
+  .hud {
+    padding-top: 66px;
+    padding-bottom: 14px;
+  }
+
+  .topHudRow {
+    padding-top: 0;
+  }
+
+  .bottomHud {
+    gap: 8px;
+  }
+
+  .headline {
+    font-size: 1.45rem;
+    margin-bottom: 2px;
+  }
+
+  .subcopy {
+    font-size: 0.88rem;
+  }
+}
+
+.captionOnPanels {
+  background: rgba(8, 25, 67, 0.84);
+  color: var(--wb-white);
+  padding: 12px 14px;
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+}
+
+.headline {
+  font-size: clamp(1.65rem, 7vw, 3.1rem);
+  margin-bottom: 6px;
+}
+
+.subcopy {
+  margin: 0;
+  font-size: clamp(0.95rem, 3.5vw, 1.12rem);
+  line-height: 1.38;
+  opacity: 0.94;
+}
+
+.signalControlsWrap {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.signalChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(8, 25, 67, 0.45);
+  color: var(--wb-white);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.signalChipActive {
+  background: var(--wb-white);
+  color: var(--wb-ink);
+  border-color: var(--wb-white);
+  transform: translateY(-1px);
+}
+
+.signalDot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(8, 25, 67, 0.35);
+  flex-shrink: 0;
+}
+
+.goalNote {
+  margin: 0;
+  width: 100%;
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+.reducedLinks {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reducedLinks a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.progressBar {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.progressSegment {
+  position: relative;
+  height: 16px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.progressSegment::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.surfaceLight .progressSegment::before {
+  background: rgba(8, 25, 67, 0.22);
+}
+
+.progressFill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--wb-lime);
+  transform-origin: left center;
+}
+
+.surfaceLight .progressFill {
+  background: var(--wb-ink);
+}
+
+.actionRow {
+  pointer-events: auto;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  max-width: 480px;
+}
+
+.primaryCta {
+  flex: 1;
+  min-height: 56px;
+  padding: 0 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 150ms ease;
+}
+
+.primaryCta:hover {
+  transform: translateY(-1px);
+}
+
+.ctaOnSky {
+  background: var(--wb-lime);
+  color: var(--wb-ink);
+}
+
+.ctaOnLight {
+  background: var(--wb-ink);
+  color: var(--wb-white);
+}
+
+.ctaArrow {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.pauseBtn {
+  width: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.pauseOnSky {
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: rgba(8, 25, 67, 0.25);
+  color: var(--wb-white);
+}
+
+.pauseOnLight {
+  border: 1.5px solid rgba(8, 25, 67, 0.35);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--wb-ink);
+}

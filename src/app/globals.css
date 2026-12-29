@@ -1,0 +1,180 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/montserrat-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("/fonts/dm-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --wb-ultramarine: #123fff;
+  --wb-ink: #081943;
+  --wb-white: #ffffff;
+  --wb-ice: #f4f8ff;
+  --wb-lime: #d8ff41;
+  --wb-lilac: #bdabff;
+  --wb-butter: #ffdd50;
+  --wb-poppy: #ff5539;
+
+  --wb-sky-top: #1c56ff;
+  --wb-sky-mid: #4d88ff;
+  --wb-sky-horizon: #c9e2ff;
+
+  --wb-gutter: 18px;
+  --wb-font-display: "Montserrat", system-ui, -apple-system, sans-serif;
+  --wb-font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --wb-font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --wb-font-mono: "DM Mono", ui-monospace, monospace;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --wb-gutter: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --wb-gutter: 48px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--wb-white);
+  color: var(--wb-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--wb-font-body);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--wb-ink);
+  background-color: var(--wb-white);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--wb-lime);
+  outline-offset: 3px;
+}
+
+.on-light :focus-visible,
+[data-surface="light"] :focus-visible {
+  outline-color: var(--wb-ultramarine);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--wb-gutter);
+}
+
+.section-label {
+  font-family: var(--wb-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.heading-display {
+  font-family: var(--wb-font-heading);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  margin: 0;
+}
+
+.headline-tight {
+  font-family: var(--wb-font-display);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+  -webkit-text-stroke: 0.014em currentColor;
+  margin: 0;
+}

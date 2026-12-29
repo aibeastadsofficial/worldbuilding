@@ -1,0 +1,30 @@
+{
+  "name": "worldbuilding-signal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@fontsource/dm-mono": "^5.2.5",
+    "@fontsource/dm-sans": "^5.2.6",
+    "@fontsource/montserrat": "^5.2.6",
+    "@fontsource/space-grotesk": "^5.2.6",
+    "gsap": "^3.12.7",
+    "next": "15.3.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/three": "^0.175.0",
+    "typescript": "^5.8.2"
+  }
+}

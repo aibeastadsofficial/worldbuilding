@@ -1,0 +1,155 @@
+.section {
+  background: var(--wb-ice);
+  color: var(--wb-ink);
+  padding-block: 72px 84px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+
+.heading {
+  font-size: clamp(1.85rem, 5vw, 3rem);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1.5px solid rgba(8, 25, 67, 0.14);
+}
+
+.row {
+  border-bottom: 1.5px solid rgba(8, 25, 67, 0.14);
+  transition: background-color 180ms ease;
+}
+
+.rowExpanded {
+  background: var(--wb-white);
+}
+
+.rowTrigger {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 22px 12px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .rowTrigger {
+    padding: 26px 20px;
+    grid-template-columns: 64px minmax(0, 1fr) 48px;
+  }
+}
+
+.rowNumber {
+  font-family: var(--wb-font-mono);
+  font-size: 0.9rem;
+  color: var(--wb-ultramarine);
+}
+
+.rowTitleWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rowTitle {
+  font-family: var(--wb-font-heading);
+  font-weight: 700;
+  font-size: clamp(1.28rem, 3.6vw, 1.95rem);
+  line-height: 1.1;
+}
+
+.rowSummary {
+  font-size: 0.92rem;
+  color: rgba(8, 25, 67, 0.72);
+}
+
+.rowBadge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(8, 25, 67, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.rowBody {
+  padding: 0 12px 26px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .rowBody {
+    padding: 0 20px 30px 98px;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 28px;
+  }
+}
+
+.detailsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.problemText {
+  margin: 0;
+  font-size: 0.96rem;
+  color: rgba(8, 25, 67, 0.85);
+}
+
+.deliverables {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.servicePageLink,
+.serviceBriefLink {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.servicePageLink {
+  background: var(--wb-ink);
+  color: var(--wb-white);
+}
+
+.serviceBriefLink {
+  border: 1.5px solid var(--wb-ink);
+  color: var(--wb-ink);
+}

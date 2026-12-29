@@ -1,0 +1,337 @@
+.header {
+  width: 100%;
+  z-index: 60;
+}
+
+.heroHeader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding-top: max(14px, env(safe-area-inset-top));
+  padding-bottom: 10px;
+}
+
+.pageHeader {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(8, 25, 67, 0.08);
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-bottom: 12px;
+}
+
+.onSky {
+  color: var(--wb-white);
+}
+
+.onLight {
+  color: var(--wb-ink);
+}
+
+.inner {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: max(18px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: var(--wb-gutter);
+  }
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.wordmark {
+  font-size: 0.95rem;
+  width: 162px;
+}
+
+@media (max-width: 350px) {
+  .wordmark {
+    font-size: 0.86rem;
+    width: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .wordmark {
+    font-size: 1.05rem;
+    width: auto;
+  }
+}
+
+.desktopNav {
+  display: none;
+}
+
+.mobileControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.servicesPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  color: inherit;
+  font-family: var(--wb-font-body);
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: transform 150ms ease;
+}
+
+.servicesPill:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 355px) {
+  .servicesPill {
+    display: none;
+  }
+}
+
+.menuButton {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.menuLines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 16px;
+}
+
+.menuLines span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+@media (min-width: 1024px) {
+  .mobileControls {
+    display: none;
+  }
+
+  .desktopNav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .navLink {
+    font-weight: 700;
+    font-size: 0.94rem;
+    text-decoration: none;
+    padding: 8px 4px;
+    opacity: 0.86;
+    transition: opacity 150ms ease;
+  }
+
+  .navLink:hover,
+  .navActive {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+  }
+
+  .desktopCta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+    background: var(--wb-lime);
+    color: var(--wb-ink);
+    border: 1.5px solid transparent;
+  }
+
+  .onLight .desktopCta {
+    background: var(--wb-ink);
+    color: var(--wb-white);
+  }
+}
+
+.sheetBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(8, 25, 67, 0.54);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sheet {
+  width: min(100vw, 420px);
+  height: 100%;
+  background: var(--wb-ink);
+  color: var(--wb-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(18px, env(safe-area-inset-top)) 20px max(22px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+
+.sheetTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sheetBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--wb-font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--wb-white);
+}
+
+.closeButton {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: var(--wb-white);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.sheetBody {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 20px;
+}
+
+.sheetGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sheetLabel {
+  margin: 0;
+  font-family: var(--wb-font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.sheetList,
+.serviceList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sheetLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--wb-font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.serviceLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.serviceNum {
+  font-family: var(--wb-font-mono);
+  font-size: 0.75rem;
+  color: var(--wb-lime);
+}
+
+.sheetBottom {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sheetPrimaryCta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--wb-lime);
+  color: var(--wb-ink);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.privacyLink {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: underline;
+  align-self: flex-start;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
